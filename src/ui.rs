@@ -11,10 +11,12 @@ use crate::rename::{self, Done, Op, Plan, Row, RowKind};
 
 pub const APP_TITLE: &str = "Renamer Portable - MASTER";
 
-const BG_MAIN: Color32 = Color32::from_rgb(0xE3, 0xD4, 0xF3);
+/// Blu pastello: riprende il colore dell'icona (documento con le frecce di scambio blu),
+/// non più il lilla di prima. Resta pastello, mai bianco né grigio (vedi `colorize`/test).
+const BG_MAIN: Color32 = Color32::from_rgb(0xD7, 0xE8, 0xF7);
 const BG_FRAME: Color32 = Color32::from_rgb(0xD2, 0xEB, 0xF6);
-const ACCENT: Color32 = Color32::from_rgb(0xB4, 0xA7, 0xD6);
-const ACCENT_HOVER: Color32 = Color32::from_rgb(0x9A, 0x8A, 0xAF);
+const ACCENT: Color32 = Color32::from_rgb(0x8F, 0xC4, 0xEA);
+const ACCENT_HOVER: Color32 = Color32::from_rgb(0x4A, 0x90, 0xD9);
 const BUTTON: Color32 = Color32::from_rgb(0x9E, 0xC5, 0xAB);
 const BUTTON_HOVER: Color32 = Color32::from_rgb(0x88, 0xB8, 0x9D);
 const PINK: Color32 = Color32::from_rgb(0xFF, 0xB6, 0xC1);
@@ -24,7 +26,7 @@ const LIST_BG: Color32 = Color32::from_rgb(0xFF, 0xF8, 0xDC);
 const LIST_FIELD: Color32 = Color32::from_rgb(0xFF, 0xFA, 0xCD);
 const LIST_LINE: Color32 = Color32::from_rgb(0xF0, 0xE6, 0x8C);
 const LIST_LABEL: Color32 = Color32::from_rgb(0x8B, 0x73, 0x55);
-const SELECTED: Color32 = Color32::from_rgb(0xE6, 0xDC, 0xF5);
+const SELECTED: Color32 = Color32::from_rgb(0xD6, 0xEA, 0xFA);
 const FIND_BG: Color32 = Color32::from_rgb(0xFF, 0xF0, 0xE6);
 const FIND_LINE: Color32 = Color32::from_rgb(0xFF, 0x8C, 0x42);
 const FIND_LABEL: Color32 = Color32::from_rgb(0xCC, 0x55, 0x00);
@@ -34,7 +36,7 @@ const REPL_BG: Color32 = Color32::from_rgb(0xE6, 0xF0, 0xFF);
 const REPL_LINE: Color32 = Color32::from_rgb(0x4A, 0x90, 0xD9);
 const REPL_LABEL: Color32 = Color32::from_rgb(0x2C, 0x6F, 0xBB);
 const REPL_BUTTON_HOVER: Color32 = Color32::from_rgb(0x3A, 0x7B, 0xC8);
-const TITLE: Color32 = Color32::from_rgb(0x7B, 0x5E, 0xA7);
+const TITLE: Color32 = Color32::from_rgb(0x1F, 0x5B, 0x99);
 const SUBTITLE: Color32 = ACCENT_HOVER;
 const TEXT: Color32 = Color32::from_rgb(0x2B, 0x2A, 0x5C);
 /// Campi di testo e finestre: crema (mai bianco).
@@ -335,8 +337,8 @@ fn visuals() -> egui::Visuals {
     v.window_stroke = Stroke::new(2.0, ACCENT);
     colorize(
         &mut v,
-        Color32::from_rgb(0xD8, 0xC4, 0xF0),
-        Color32::from_rgb(0x2B, 0x2A, 0x5C),
+        Color32::from_rgb(0xCF, 0xE8, 0xF7),
+        Color32::from_rgb(0x1C, 0x3A, 0x66),
     );
     v
 }
