@@ -22,11 +22,11 @@ const BUTTON_HOVER: Color32 = Color32::from_rgb(0x88, 0xB8, 0x9D);
 const PINK: Color32 = Color32::from_rgb(0xFF, 0xB6, 0xC1);
 const PINK_HOVER: Color32 = Color32::from_rgb(0xFF, 0x9E, 0xAA);
 const PINK_BG: Color32 = Color32::from_rgb(0xFF, 0xE5, 0xE5);
-const LIST_BG: Color32 = Color32::from_rgb(0xFF, 0xF8, 0xDC);
-const LIST_FIELD: Color32 = Color32::from_rgb(0xFF, 0xFA, 0xCD);
-const LIST_LINE: Color32 = Color32::from_rgb(0xF0, 0xE6, 0x8C);
-const LIST_LABEL: Color32 = Color32::from_rgb(0x8B, 0x73, 0x55);
-const SELECTED: Color32 = Color32::from_rgb(0xD6, 0xEA, 0xFA);
+const LIST_BG: Color32 = Color32::from_rgb(0xD9, 0xEF, 0xFB);
+const LIST_FIELD: Color32 = Color32::from_rgb(0xE2, 0xF4, 0xFD);
+const LIST_LINE: Color32 = Color32::from_rgb(0x9F, 0xD3, 0xEE);
+const LIST_LABEL: Color32 = Color32::from_rgb(0x2F, 0x6A, 0x8C);
+const SELECTED: Color32 = Color32::from_rgb(0xA9, 0xD6, 0xF2);
 const FIND_BG: Color32 = Color32::from_rgb(0xFF, 0xF0, 0xE6);
 const FIND_LINE: Color32 = Color32::from_rgb(0xFF, 0x8C, 0x42);
 const FIND_LABEL: Color32 = Color32::from_rgb(0xCC, 0x55, 0x00);
@@ -39,8 +39,8 @@ const REPL_BUTTON_HOVER: Color32 = Color32::from_rgb(0x3A, 0x7B, 0xC8);
 const TITLE: Color32 = Color32::from_rgb(0x1F, 0x5B, 0x99);
 const SUBTITLE: Color32 = ACCENT_HOVER;
 const TEXT: Color32 = Color32::from_rgb(0x2B, 0x2A, 0x5C);
-/// Campi di testo e finestre: crema (mai bianco).
-const FIELD: Color32 = Color32::from_rgb(0xFF, 0xF4, 0xC2);
+/// Campi di testo e finestre: celeste chiarissimo (mai bianco).
+const FIELD: Color32 = Color32::from_rgb(0xE2, 0xF4, 0xFD);
 const CHANGED: Color32 = Color32::from_rgb(0x2E, 0x7D, 0x32);
 const INVALID: Color32 = Color32::from_rgb(0xC6, 0x28, 0x28);
 const INVALID_BG: Color32 = Color32::from_rgb(0xFF, 0xD6, 0xDC);
@@ -673,7 +673,7 @@ impl App {
                             } else if row.kind == RowKind::Invalid {
                                 Some(INVALID_BG)
                             } else if resp.hovered() {
-                                Some(Color32::from_rgb(0xFF, 0xF3, 0xB0))
+                                Some(Color32::from_rgb(0xCB, 0xE9, 0xFA))
                             } else {
                                 None
                             };
