@@ -73,6 +73,8 @@ pub struct App {
     /// Inputs the rows were computed for.
     rows_key: (String, String, usize),
     selected: Option<String>,
+    /// The text a click put in the find field; a later click may replace it.
+    auto_find: Option<String>,
     undo: Vec<Done>,
     dialog: Option<Dialog>,
     focus_find: bool,
@@ -99,6 +101,7 @@ impl App {
             rows: Vec::new(),
             rows_key: (String::new(), String::new(), 0),
             selected: None,
+            auto_find: None,
             undo: Vec::new(),
             dialog: None,
             focus_find: false,
@@ -264,6 +267,10 @@ impl App {
         let count = done.len();
         if !done.is_empty() {
             self.undo.push(done);
+            // The old selection and search text refer to names that no longer exist.
+            self.selected = None;
+            self.find.clear();
+            self.auto_find = None;
         }
         self.load_files();
         if errors.is_empty() {
@@ -313,8 +320,11 @@ impl App {
 
     fn on_select(&mut self, original: &str) {
         self.selected = Some(original.to_string());
-        if self.find.trim().is_empty() {
-            self.find = rename::split_ext(original).0.to_string();
+        let untouched = self.auto_find.as_deref() == Some(self.find.as_str());
+        if self.find.trim().is_empty() || untouched {
+            let name = rename::split_ext(original).0.to_string();
+            self.find.clone_from(&name);
+            self.auto_find = Some(name);
             self.focus_find = true;
             self.refresh_rows();
         }
@@ -617,7 +627,7 @@ impl App {
             ui.set_width(ui.available_width());
             ui.label(
                 RichText::new(
-                    "LISTA FILE - Clicca per caricare nome nel campo TROVA (solo se vuoto) - Ctrl+Z undo",
+                    "LISTA FILE - Clicca per caricare nome nel campo TROVA (se vuoto o scelto da un clic) - Ctrl+Z undo",
                 )
                 .size(12.0)
                 .strong()
@@ -1028,6 +1038,33 @@ mod tests {
         a.find = "x".into();
         a.on_select("Film.2020.mkv");
         assert_eq!(a.find, "x");
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn after_a_rename_the_next_click_updates_the_find_field() {
+        let d = temp("after");
+        for n in ["Uno HD.mkv", "Due HD.mkv"] {
+            std::fs::write(d.join(n), b"x").unwrap();
+        }
+        let mut a = app(&d);
+        a.on_select("Uno HD.mkv");
+        assert_eq!(a.find, "Uno HD");
+        // a second click replaces the text a click put there
+        a.on_select("Due HD.mkv");
+        assert_eq!(a.find, "Due HD");
+        // typed text is kept
+        a.find = "HD".into();
+        a.on_select("Uno HD.mkv");
+        assert_eq!(a.find, "HD");
+        a.apply_removal();
+        let Some(Dialog::Confirm { title, ops }) = a.dialog.take() else {
+            return;
+        };
+        a.execute(&title, &ops);
+        assert!(a.find.is_empty() && a.selected.is_none());
+        a.on_select("Due.mkv");
+        assert_eq!(a.find, "Due");
         let _ = std::fs::remove_dir_all(&d);
     }
 }
